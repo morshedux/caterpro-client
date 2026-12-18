@@ -52,16 +52,17 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  @apply bg-base-100 text-base-content font-sans;
-}
+@layer base {
+  body {
+    @apply bg-base-100 text-base-content font-sans;
+  }
 
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
 }
 
 @layer components {
