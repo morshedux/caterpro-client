@@ -2,7 +2,7 @@
 
 CaterPro connects customers with professional catering businesses. Customers compare fixed-price catering packages with their full menus, request a booking for their event, track preparation live and pay **only after the event is served**. Caterers run their business from a dedicated dashboard, and admins manage the whole platform.
 
-- **Live site:** https://caterpro-client.vercel.app
+- **Live site:** https://caterpro-client-phi.vercel.app
 - **Server repository:** https://github.com/morshedux/caterpro-server
 
 ## Key features
