@@ -4,10 +4,14 @@ import { jwt } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 
+// Reuse one MongoClient per runtime (dev hot-reload and serverless warm starts)
 const globalForMongo = globalThis;
-const client =
-  globalForMongo._caterproMongo || new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27018");
-if (process.env.NODE_ENV !== "production") globalForMongo._caterproMongo = client;
+if (!globalForMongo._caterproMongo) {
+  globalForMongo._caterproMongo = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27018", {
+    maxPoolSize: 10,
+  });
+}
+const client = globalForMongo._caterproMongo;
 const db = client.db(process.env.DB_NAME || "caterpro");
 
 const google =
@@ -25,7 +29,7 @@ export const auth = betterAuth({
   appName: "CaterPro",
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
-  database: mongodbAdapter(db, { client }),
+  database: mongodbAdapter(db, { transaction: false }),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
