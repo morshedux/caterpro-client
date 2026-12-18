@@ -116,7 +116,7 @@ export default function PackageBrowser({ detailBase = "/packages" }) {
         </ul>
       </div>
       <form onSubmit={applyPrice}>
-        <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-base-content/60">Price per person (৳)</h4>
+        <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-base-content/60">Price per person (BDT)</h4>
         <div className="flex items-center gap-2">
           <input
             type="number"
@@ -157,7 +157,7 @@ export default function PackageBrowser({ detailBase = "/packages" }) {
               }}
               className="badge badge-outline cursor-pointer py-3 hover:border-primary hover:text-primary"
             >
-              {a ? `৳${a}` : "Up to"} {b ? `${a ? "–" : ""} ৳${b}` : "+"}
+              {a ? `Tk ${a}` : "Up to"} {b ? `${a ? "–" : ""} Tk ${b}` : "+"}
             </button>
           ))}
         </div>
