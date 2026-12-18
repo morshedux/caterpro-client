@@ -37,7 +37,7 @@ export function StatCard({ icon: Icon, label, value, hint, tone = "primary", loa
         {loading ? (
           <span className="skeleton mt-1 block h-8 w-20" />
         ) : (
-          <p className="mt-0.5 truncate font-display text-[1.75rem] font-semibold leading-tight">{value}</p>
+          <p className="mt-0.5 break-words font-display text-2xl font-semibold leading-tight 2xl:text-[1.75rem]">{value}</p>
         )}
         {hint && <p className="mt-0.5 text-xs text-base-content/50">{hint}</p>}
       </div>

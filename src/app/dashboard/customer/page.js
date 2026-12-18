@@ -33,7 +33,7 @@ export default function CustomerOverview() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
         <StatCard icon={ClipboardList} label="Total bookings" value={c.total} loading={loading} />
         <StatCard icon={Hourglass} label="Pending requests" value={c.pending} tone="warning" loading={loading} />
         <StatCard icon={CalendarCheck2} label="Confirmed bookings" value={c.confirmed} tone="info" loading={loading} />
