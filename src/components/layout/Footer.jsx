@@ -118,7 +118,7 @@ export default function Footer() {
       <div className="border-t border-neutral-content/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-neutral-content/60 sm:flex-row">
           <p>© {new Date().getFullYear()} CaterPro. All rights reserved.</p>
-          <p>Made for food lovers in Bangladesh</p>
+          <p><a href="/privacy" className="hover:text-white">Privacy Policy</a> · Made for food lovers in Bangladesh</p>
         </div>
       </div>
     </footer>
