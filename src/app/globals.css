@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: caterpro --default;
+}
+
+/* CaterPro identity: "Paprika & Saffron" — warm terracotta, saffron gold and deep olive on cream */
+@plugin "daisyui/theme" {
+  name: "caterpro";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffbf5;
+  --color-base-200: #f8f1e7;
+  --color-base-300: #eadfcf;
+  --color-base-content: #1f1a17;
+  --color-primary: #b4441e;
+  --color-primary-content: #fff8f1;
+  --color-secondary: #2f4a34;
+  --color-secondary-content: #f4f8f1;
+  --color-accent: #e2a038;
+  --color-accent-content: #2a1b05;
+  --color-neutral: #231c18;
+  --color-neutral-content: #f6ede2;
+  --color-info: #2f6f9f;
+  --color-info-content: #ffffff;
+  --color-success: #3c7a46;
+  --color-success-content: #ffffff;
+  --color-warning: #c98a12;
+  --color-warning-content: #1f1400;
+  --color-error: #b42318;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-serif), ui-serif, Georgia, serif;
+  --color-cream: #fffbf5;
+  --color-ink: #1f1a17;
+  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 8px 24px -12px rgb(31 26 23 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(31 26 23 / 0.05), 0 18px 40px -18px rgb(180 68 30 / 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base-100 text-base-content font-sans;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card-surface {
+    @apply rounded-box border border-base-300/70 bg-white shadow-soft;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+  .btn {
+    @apply font-semibold normal-case;
+  }
+  .input,
+  .select,
+  .textarea {
+    @apply bg-white;
+  }
+  .table-wrap {
+    @apply w-full overflow-x-auto rounded-box border border-base-300/70 bg-white;
+  }
+  .table-wrap .table thead th {
+    @apply bg-base-200/70 text-xs font-semibold uppercase tracking-wide text-base-content/60;
+  }
+}
+
+/* subtle paper grain used behind hero/CTA blocks */
+.bg-grain {
+  background-image: radial-gradient(rgb(180 68 30 / 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+::selection {
+  background: #e2a038;
+  color: #1f1a17;
+}
